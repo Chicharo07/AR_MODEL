@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <title>Visor AR - Robot</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    
+    <!-- Carga de Tailwind CSS para estilos modernos -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      /* Estilos personalizados para el model-viewer y la UI */
+      body {
+        font-family: 'Inter', sans-serif;
+        margin: 0;
+        height: 100vh;
+        overflow: hidden;
+        background-color: #0d1a2b; /* Fondo oscuro */
+      }
+      model-viewer {
+        width: 100%;
+        height: 100%;
+        background-color: #0f172a; /* Fondo muy oscuro para el visor */
+      }
+      
+      /* Estilos para la barra de progreso */
+      .progress-bar {
+        display: block;
+        width: 300px;
+        height: 10px;
+        margin: 10px;
+        border: 1px solid #1e3a8a;
+        padding: 1px;
+        border-radius: 5px;
+        opacity: 1;
+        transition: opacity 0.3s;
+      }
+      .progress-bar.hide {
+        opacity: 0;
+      }
+      .update-bar {
+        background-color: #3b82f6;
+        width: 0%;
+        height: 100%;
+        border-radius: 3px;
+        transition: width 0.3s;
+      }
+      
+      /* Estilos para el botón AR */
+      #ar-button {
+        background-color: #4f46e5;
+        color: white;
+        border: none;
+        padding: 0.75rem 1.5rem;
+        border-radius: 9999px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background-color 0.2s;
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+      }
+      #ar-button:hover {
+        background-color: #4338ca;
+      }
+
+      /* Estilos del prompt AR */
+      #ar-prompt {
+        position: absolute;
+        left: 50%;
+        bottom: 50px;
+        transform: translate(-50%, -50%);
+        white-space: nowrap;
+        background: #000000aa;
+        color: white;
+        padding: 0.5rem 1rem;
+        border-radius: 0.5rem;
+        transition: opacity 0.3s;
+        opacity: 0;
+      }
+      model-viewer[ar-status="activating"] #ar-prompt {
+          opacity: 1;
+      }
+      #ar-prompt img {
+          display: none; /* Oculta la imagen de la mano por estética */
+      }
+    </style>
+  </head>
+  <body>
+    <!-- 
+      MODEL-VIEWER: El componente principal de AR
+      - src: Apunta al modelo de robot de ejemplo.
+      - poster: La "hero image" que se muestra antes de cargar el modelo.
+      - auto-rotate: Añadido para que el robot gire automáticamente.
+    -->
+    <model-viewer 
+      src="https://modelviewer.dev/assets/models/RobotExpressive.glb" 
+      ar 
+      ar-modes="webxr scene-viewer quick-look" 
+      camera-controls 
+      tone-mapping="neutral" 
+      poster="https://placehold.co/1000x1000/0f172a/ffffff?text=Robot+Poster" 
+      shadow-intensity="1"
+      id="model-viewer-helmet"
+      class="rounded-lg shadow-2xl"
+      auto-rotate>
+      
+      <!-- Barra de Progreso -->
+      <div class="progress-bar hide" slot="progress-bar">
+        <div class="update-bar"></div>
+      </div>
+      
+      <!-- Botón AR nativo -->
+      <button slot="ar-button" id="ar-button">
+        <span class="mr-2">✨</span> Ver Robot en tu Espacio
+      </button>
+      
+      <!-- Prompt de AR (Mensaje de activación) -->
+      <div id="ar-prompt">
+        <img src="ar_hand_prompt.png">
+        <span class="text-sm">Mueve tu teléfono para activar AR</span>
+      </div>
+      
+      <!-- Botón de Captura de Pantalla -->
+      <button id="screenshot-button" class="absolute bottom-5 right-5 p-3 bg-fuchsia-600 text-white rounded-full shadow-lg hover:bg-fuchsia-700 transition duration-150">
+        Capturar Vista 📸
+      </button>
+      
+    </model-viewer> 	
+    
+    <!-- Carga del script JS y de la librería model-viewer -->
+    <script src="script_model_viewer.js"></script>
+    <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
+  </body>
+</html>
